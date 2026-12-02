@@ -37,11 +37,32 @@
       '</div>' +
     '</header>';
 
+  // Tekst om e-post og helseopplysninger — endres kun her
+  const NOTICE_TEXT =
+    '<p>Bærum Lungeklinikk har iht. personopplysningsforskriften og Norm for informasjonssikkerhet ikke anledning til å gi svar som inneholder helseopplysninger pr e-post. Vi vil derfor besvare din henvendelse via sikker kanal dersom nødvendig.</p>' +
+    '<p>Noter deg vårt nummer, slik at du er tilgjengelig for samtale dersom vi kontakter deg. Fint om du sender oss din fødselsdato (<strong>IKKE</strong> personnummer), og gjerne mobilnummer slik at vi raskt kan ta kontakt ved behov for ytterligere opplysninger.</p>' +
+    '<p>For din egen sikkerhet bør du ikke sende e-post som inneholder sensitive eller andre opplysninger underlagt taushetsplikt.</p>';
+
+  // Utfoldbar knapp
+  const emailNotice = (id) =>
+    '<details class="email-notice"' + (id ? ' id="' + id + '"' : '') + '>' +
+      '<summary><span class="email-notice-icon" aria-hidden="true">i</span>Les dette før du sender e-post til oss</summary>' +
+      '<div class="email-notice-body">' + NOTICE_TEXT + '</div>' +
+    '</details>';
+
+  // Alltid synlig boks (bruk data-email-notice="static")
+  const emailNoticeStatic = () =>
+    '<div class="email-notice email-notice--static" role="note">' +
+      '<p class="email-notice-title"><span class="email-notice-icon" aria-hidden="true">i</span>Les dette før du sender e-post til oss</p>' +
+      '<div class="email-notice-body">' + NOTICE_TEXT + '</div>' +
+    '</div>';
+
   const footerHTML =
     '<div class="footer-inner">' +
     '<h3>Kontaktinformasjon</h3>' +
     '<p>Adresse: <a class="email-link" href="https://www.google.com/maps/search/?api=1&query=Brodtkorbs+gate+7+1338+Sandvika" target="_blank" rel="noopener">Thon Senter Sandvika, Servicebygget, 4. etasje, Brodtkorbs gate 7, 1338 Sandvika</a></p>' +
     '<p>E-post: <a class="email-link" href="mailto:lungelege@gmail.com">lungelege@gmail.com</a></p>' +
+    '<p><a class="email-link footer-notice-link" href="/contact.html#epost-info"><span class="email-notice-icon" aria-hidden="true">i</span>Les dette før du sender e-post til oss</a></p>' +
     '<p>Telefon: <a class="email-link" href="tel:+4767799911">67 79 99 11</a></p>' +
     '<p>Org. nr.: 933 379 728</p>' +
     '<p class="footer-note">Vi ser frem til å hjelpe deg med dine helsebehov!</p>' +
@@ -82,5 +103,20 @@
       document.body.appendChild(footer);
     }
     footer.innerHTML = footerHTML;
+
+    document.querySelectorAll('[data-email-notice]').forEach((el) => {
+      el.outerHTML = el.dataset.emailNotice === 'static' ? emailNoticeStatic() : emailNotice(el.id);
+    });
+
+    // Lenken i footeren peker til #epost-info på kontaktsiden: åpne og vis varselet
+    const openNoticeFromHash = () => {
+      if (location.hash !== '#epost-info') return;
+      const d = document.getElementById('epost-info');
+      if (!d) return;
+      d.open = true;
+      d.scrollIntoView({ block: 'center' });
+    };
+    openNoticeFromHash();
+    window.addEventListener('hashchange', openNoticeFromHash);
   });
 })();
