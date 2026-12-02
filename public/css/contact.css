@@ -26,7 +26,21 @@
 }
 
 h1.uk-text {
+  font-size: 1.9rem;
+  font-weight: 500;
   color: var(--primary);
+  margin: 0.25rem 0 1rem;
+}
+
+h1.uk-text ~ h1.uk-text {
+  margin-top: 2rem;
+}
+
+/* Stor og lettlest brødtekst, men tydelig mindre enn overskriftene */
+h2.uk-text {
+  font-size: 1.25rem;
+  line-height: 1.65;
+  margin: 0 0 1rem;
 }
 
 iframe {

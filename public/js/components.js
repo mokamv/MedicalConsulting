@@ -92,6 +92,34 @@
       }
     });
 
+    // Rolig inntoning av seksjoner som ligger under skjermkanten
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -5% 0px' });
+
+      const sel = '.svc-section, .svc-practical, .callout, .section, .block, .info-item, .dir-outro';
+      const vh = window.innerHeight;
+      document.querySelectorAll(sel).forEach((el) => {
+        // Bare elementer som er helt under skjermkanten, så ingenting som allerede vises skjules
+        if (el.getBoundingClientRect().top > vh + 40) {
+          el.classList.add('reveal');
+          io.observe(el);
+        }
+      });
+
+      // Sikkerhetsnett: vis alt hvis man hopper rett ned (lenke med #) eller printer
+      const showAll = () => document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+      window.addEventListener('beforeprint', showAll);
+      window.addEventListener('pageshow', (e) => { if (e.persisted) showAll(); });
+    }
+
     const topnav = document.querySelector('.topnav');
     const onScroll = () => topnav.classList.toggle('scrolled', window.scrollY > 4);
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -114,7 +142,10 @@
       const d = document.getElementById('epost-info');
       if (!d) return;
       d.open = true;
-      d.scrollIntoView({ block: 'center' });
+      d.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      d.classList.remove('is-highlighted');
+      setTimeout(() => d.classList.add('is-highlighted'), 350);
+      setTimeout(() => d.classList.remove('is-highlighted'), 3200);
     };
     openNoticeFromHash();
     window.addEventListener('hashchange', openNoticeFromHash);

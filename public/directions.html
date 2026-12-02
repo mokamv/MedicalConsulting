@@ -33,47 +33,38 @@
             </p>
             <a class="direction-button map-link" href="https://www.google.com/maps/search/?api=1&query=Brodtkorbsgate+7+1338+Sandvika" target="_blank" rel="noopener">Åpne i Google Maps</a>
         </div>
-        <h2 class="uk-text">Vennligst velg hvordan du vil komme til oss:</h2>
+        <h2 class="dir-intro">Vennligst velg hvordan du vil komme til oss:</h2>
         <div class="direction-nav">
-            <button class="direction-button" onclick="scrollToSection('parking')">Fra parkeringsplass</button>
-            <button class="direction-button" onclick="scrollToSection('center')">Fra senteret</button>
-            <button class="direction-button" onclick="scrollToSection('walking')">Til fots</button>
+            <button class="dir-choice dir-parking" onclick="scrollToSection('parking')">Fra parkeringsplass</button>
+            <button class="dir-choice dir-center" onclick="scrollToSection('center')">Fra senteret</button>
+            <button class="dir-choice dir-walking" onclick="scrollToSection('walking')">Til fots</button>
         </div>
 
-        <div id="parking" class="section">
-            <h2 class="uk-text">Om du kommer fra parkeringsplass</h2>
-            <h3 class="uk-text">
-                Gå inn glassdør på gateplan merket med «Servicebygget» til venstre for varemottaket ved innkjøring til den gamle delen av senteret.
-                <br>
-                <img loading="lazy" width="1390" height="427" src="/media/parkeringinngang.jpg" alt="Inngang fra parkeringsplass"><br>
-                Det er to HC-plasser til venstre for glassdøren, og inngangen er HC-tilpasset.
-                <br> <br>
-                <u>Om parkering på Thon Senter Sandvika:</u> <br>
-                Det er billettløs 2 timer gratis parkering mellom kl. 6:15-22:30.  Senteret har kameraparkering som betyr at registreringsnummeret blir automatisk lest ved inn- og utkjøring og du trenger ikke trekke P-billett. Parkeringstiden starter og slutter fra tidspunktet du passerer kameraet som leser registreringsnummeret på vei inn og ut av P-huset. Parkerer du innenfor gratistiden trenger du ikke foreta deg noe. Parkerer du utover gratistiden må du betale for parkeringen.
-                For mer informasjon om parkering på Thon Senter Sandvika, se <a href="https://sandvikastorsenter.no/praktisk-informasjon/parkering/">https://sandvikastorsenter.no/praktisk-informasjon/parkering/</a>
-            </h3>
-        </div>
+        <section id="parking" class="section">
+            <h2 class="dir-h dir-parking">Om du kommer fra parkeringsplass</h2>
+            <p>Gå inn glassdør på gateplan merket med «Servicebygget» til venstre for varemottaket ved innkjøring til den gamle delen av senteret.</p>
+            <img loading="lazy" width="1390" height="427" src="/media/parkeringinngang.jpg" alt="Inngang fra parkeringsplass">
+            <p>Det er to HC-plasser til venstre for glassdøren, og inngangen er HC-tilpasset.</p>
+            <h3 class="dir-label">Om parkering på Thon Senter Sandvika:</h3>
+            <p>Det er billettløs 2 timer gratis parkering mellom kl. 6:15-22:30.  Senteret har kameraparkering som betyr at registreringsnummeret blir automatisk lest ved inn- og utkjøring og du trenger ikke trekke P-billett. Parkeringstiden starter og slutter fra tidspunktet du passerer kameraet som leser registreringsnummeret på vei inn og ut av P-huset. Parkerer du innenfor gratistiden trenger du ikke foreta deg noe. Parkerer du utover gratistiden må du betale for parkeringen.</p>
+            <p>For mer informasjon om parkering på Thon Senter Sandvika, se <a href="https://sandvikastorsenter.no/praktisk-informasjon/parkering/" target="_blank" rel="noopener">https://sandvikastorsenter.no/praktisk-informasjon/parkering/</a></p>
+        </section>
 
-        <div id="center" class="section">
-            <h2 class="uk-text">Om du kommer inne fra senteret (e. kl. 9)</h2>
-            <h3 class="uk-text">
-                Gå inn glassdørene til høyre for heisene ved Meny (2.etg. i den gamle delen av senteret).
-                <img loading="lazy" width="1240" height="504" src="/media/etterkl9.jpg" alt="Inngang etter kl.9">
-                <br>
-                Fortsett innover gangen og du kommer til Servicebygget. Ta heis eller trapp opp til 4.etg.
-            </h3>
-        </div>
+        <section id="center" class="section">
+            <h2 class="dir-h dir-center">Om du kommer inne fra senteret (e. kl. 9)</h2>
+            <p>Gå inn glassdørene til høyre for heisene ved Meny (2.etg. i den gamle delen av senteret).</p>
+            <img loading="lazy" width="1240" height="504" src="/media/etterkl9.jpg" alt="Inngang etter kl.9">
+            <p>Fortsett innover gangen og du kommer til Servicebygget. Ta heis eller trapp opp til 4.etg.</p>
+        </section>
 
-        <div id="walking" class="section">
-            <h2 class="uk-text">Om du kommer til fots før kl. 9</h2>
-            <h3 class="uk-text">
-                Gå inn glassdør på gateplan merket med «Servicebygget» til venstre for varemottaket ved innkjøring til den gamle delen av senteret.
-                Ta heis eller trapp opp til 4.etg. <br>
-                <img loading="lazy" width="922" height="1354" src="/media/forkl9.jpg" alt="Inngang før kl.9"> <br>
-            </h3>
-        </div>
+        <section id="walking" class="section">
+            <h2 class="dir-h dir-walking">Om du kommer til fots før kl. 9</h2>
+            <p>Gå inn glassdør på gateplan merket med «Servicebygget» til venstre for varemottaket ved innkjøring til den gamle delen av senteret.
+                Ta heis eller trapp opp til 4.etg.</p>
+            <img loading="lazy" width="922" height="1354" src="/media/forkl9.jpg" alt="Inngang før kl.9">
+        </section>
 
-        <h2 class="uk-text">Vennligst ikke nøl med å ta kontakt på telefon eller mail dersom dere har spørsmål.</h2>
+        <p class="dir-outro">Vennligst ikke nøl med å ta kontakt på telefon eller mail dersom dere har spørsmål.</p>
       </div>
       <div class="right">
       <div class="address-card desktop-only">

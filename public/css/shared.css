@@ -56,6 +56,16 @@ img {
 
 a {
   overflow-wrap: anywhere;
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+a:hover {
+  color: var(--primary-dark);
+  text-decoration-thickness: 2px;
 }
 
 a:focus-visible,
@@ -78,6 +88,75 @@ summary:focus-visible {
   min-height: calc(100vh - var(--header-h));
   min-height: calc(100dvh - var(--header-h));
   align-content: start;
+}
+
+/* ---- ANIMASJONER ---- */
+
+/* 1) Hovedinnholdet tones inn når siden lastes.
+      Ren CSS: starter med en gang, ingen blink og ikke avhengig av JavaScript. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.content > *,
+.notfound-card {
+  animation: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.content > :nth-child(2) { animation-delay: 0.06s; }
+.content > :nth-child(3) { animation-delay: 0.12s; }
+
+/* Tjenestesidene: menyen til venstre er lik på alle sidene, så den står stille.
+   Innholdet til høyre får bare en kort, myk inntoning når man bytter tjeneste. */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.content:has(.services) > .left {
+  animation: none;
+}
+
+/* Kolonnen med Google Maps (kontakt og veibeskrivelse) vises uten animasjon */
+.content > .right:has(iframe) {
+  animation: none;
+}
+
+.content:has(.services) > .right {
+  animation: fade-in 0.3s ease both;
+}
+
+/* 2) Seksjoner lenger ned tones inn ved scrolling (klassen settes av components.js) */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content > *,
+  .content:has(.services) > .right,
+  .notfound-card {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* ---- TOPNAV ---- */
@@ -415,6 +494,31 @@ p .email-notice {
   box-shadow: none;
 }
 
+/* Markering når man kommer fra footer-lenken */
+.email-notice.is-highlighted {
+  border-radius: 12px;
+  animation: notice-pop 0.7s ease-out, notice-ring 1.2s ease-out 0.1s 2;
+}
+
+@keyframes notice-pop {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+
+@keyframes notice-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(76, 113, 112, 0.55); }
+  100% { box-shadow: 0 0 0 16px rgba(76, 113, 112, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .email-notice.is-highlighted {
+    animation: none;
+    outline: 3px solid rgba(76, 113, 112, 0.6);
+    outline-offset: 6px;
+  }
+}
+
 /* Lenke i footeren til varselet på kontaktsiden */
 .footer-notice-link {
   display: inline-flex;
@@ -442,6 +546,11 @@ p .email-notice {
 
 /* ---- KNAPPER ---- */
 
+.btn,
+.btn:hover {
+  text-decoration: none;
+}
+
 .btn {
   display: inline-block;
   background-color: var(--primary);
@@ -457,6 +566,18 @@ p .email-notice {
   box-shadow: var(--shadow-sm);
   transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
   -webkit-tap-highlight-color: transparent;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+  box-shadow: inset 0 0 0 2px var(--primary-dark);
 }
 
 .btn:hover {
